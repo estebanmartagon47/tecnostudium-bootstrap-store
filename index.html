@@ -1,0 +1,309 @@
+<!--
+  Práctica Tema 1: Bootstrap - Tienda de informática
+  Alumno: Esteban Martagón Ávalos
+  Fecha: 19/10/2026
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Imprescindible para que la web se adapte al móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TecnoStudium - Tienda de informática</title>
+
+  <!-- CSS de Bootstrap por CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Todas las imágenes de producto con la misma altura */
+    .card-img-top {
+      height: 200px;
+      object-fit: contain;      /* la imagen entra entera, sin recortarse */
+      padding: 1rem;
+      background-color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 1. BARRA DE NAVEGACIÓN ===== -->
+  <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+    <div class="container">
+      <!-- Nombre de la tienda -->
+      <a class="navbar-brand fw-bold" href="#inicio">TecnoStudium</a>
+
+      <!-- Botón hamburguesa: solo aparece en pantallas pequeñas -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+              aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Enlaces que se pliegan en el móvil -->
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== 2. BIENVENIDA ===== -->
+  <header id="inicio" class="bg-light py-5">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Bienvenido a TecnoStudium</h1>
+      <p class="lead">Tu tienda de informática de confianza: portátiles, ordenadores,
+        componentes y periféricos al mejor precio.</p>
+      <a href="#productos" class="btn btn-primary btn-lg mb-4">Ver productos</a>
+
+      <!-- Alert de promoción -->
+      <div class="alert alert-success" role="alert">
+        <strong>¡Promoción!</strong> 10 % de descuento en todos los periféricos hasta final de mes.
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 3 y 4. CATEGORÍAS + PRODUCTOS ===== -->
+  <main class="container my-5">
+    <div class="row g-4">
+
+      <!-- Zona de categorías: 12/12 en móvil, 3/12 en escritorio -->
+      <aside class="col-12 col-md-3">
+        <h2 class="h4 mb-3">Categorías</h2>
+        <div class="list-group" id="listaCategorias">
+          <a href="#cat-portatiles" class="list-group-item list-group-item-action" aria-current="true">Portátiles</a>
+          <a href="#cat-sobremesa" class="list-group-item list-group-item-action">Ordenadores de sobremesa</a>
+          <a href="#cat-componentes" class="list-group-item list-group-item-action">Componentes</a>
+          <a href="#cat-perifericos" class="list-group-item list-group-item-action">Periféricos</a>
+        </div>
+      </aside>
+
+      <!-- Zona de productos: 12/12 en móvil, 9/12 en escritorio -->
+      <section id="productos" class="col-12 col-md-9">
+        <h2 class="h4 mb-3">Productos</h2>
+        <div class="row g-4">
+
+          <!-- card 1 -->
+          <div class="col-12 col-md-6 col-xl-4" id="cat-portatiles">
+            <div class="card h-100 shadow-sm">
+              <img src="img/portati.jpg" class="card-img-top" alt="Portátil UltraBook 14 pulgadas">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Portátil UltraBook 14"</h3>
+                <p class="card-text">Intel Core i5, 16 GB de RAM y SSD de 512 GB. Ligero y con gran autonomía.</p>
+                <p class="fs-5 fw-bold text-primary">799,00 €</p>
+                <a href="#" class="btn btn-primary mt-auto">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- card 2 -->
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="card h-100 shadow-sm">
+              <img src="img/portatilgaming.jpg" class="card-img-top" alt="Portátil Gaming 15,6 pulgadas">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Portátil Gaming 15,6"</h3>
+                <p class="card-text">Core i7, 32 GB RAM, gráfica dedicada de 8 GB</p>
+                <p class="fs-5 fw-bold text-primary">1.299,00 €</p>
+                <a href="#" class="btn btn-primary mt-auto">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- card 3 -->
+          <div class="col-12 col-md-6 col-xl-4" id="cat-sobremesa">
+            <div class="card h-100 shadow-sm">
+              <img src="img/pc.jpg" class="card-img-top" alt="PC Sobremesa Office">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">PC Sobremesa Office</h3>
+                <p class="card-text">Ideal para oficina y estudios, SSD 500 GB</p>
+                <p class="fs-5 fw-bold text-primary">549,00 €</p>
+                <a href="#" class="btn btn-primary mt-auto">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- card 4 -->
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="card h-100 shadow-sm">
+              <img src="img/pcgaming.jpg" class="card-img-top" alt="PC Gaming Pro">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">PC Gaming Pro</h3>
+                <p class="card-text">Ryzen 7, 32 GB RAM, SSD 1 TB</p>
+                <p class="fs-5 fw-bold text-primary">1.499,00 €</p>
+                <a href="#" class="btn btn-primary mt-auto">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- card 5 -->
+          <div class="col-12 col-md-6 col-xl-4" id="cat-componentes">
+            <div class="card h-100 shadow-sm">
+              <img src="img/grafica8g.jpg" class="card-img-top" alt="Tarjeta gráfica 8 GB">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Tarjeta gráfica 8 GB</h3>
+                <p class="card-text">GDDR6, perfecta para jugar en 1440p</p>
+                <p class="fs-5 fw-bold text-primary">349,00 €</p>
+                <a href="#" class="btn btn-primary mt-auto">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- card 6 -->
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="card h-100 shadow-sm">
+              <img src="img/discoduro.jpg" class="card-img-top" alt="SSD NVMe 1 TB">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">SSD NVMe 1 TB</h3>
+                <p class="card-text">Hasta 7.000 MB/s de lectura</p>
+                <p class="fs-5 fw-bold text-primary">79,00 €</p>
+                <a href="#" class="btn btn-primary mt-auto">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- card 7: Oferta -->
+          <div class="col-12 col-md-6 col-xl-4" id="cat-perifericos">
+            <div class="card h-100 shadow-sm border-danger">
+              <span class="badge text-bg-danger position-absolute top-0 start-0 m-2">¡Oferta!</span>
+              <img src="img/teclado.jpg" class="card-img-top" alt="Teclado mecánico RGB">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Teclado mecánico RGB</h3>
+                <p class="card-text">Switches mecánicos, retroiluminación RGB y distribución en español.</p>
+                <p class="fs-5 fw-bold text-danger">
+                  49,99 € <small class="text-body-secondary text-decoration-line-through fw-normal">59,99 €</small>
+                </p>
+                <a href="#" class="btn btn-danger mt-auto">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- card 8 -->
+          <div class="col-12 col-md-6 col-xl-4">
+            <div class="card h-100 shadow-sm">
+              <img src="img/monitor.jpg" class="card-img-top" alt="Monitor 27 pulgadas QHD">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Monitor 27" QHD</h3>
+                <p class="card-text">2560 x 1440, 165 Hz, panel IPS</p>
+                <p class="fs-5 fw-bold text-primary">249,00 €</p>
+                <a href="#" class="btn btn-primary mt-auto">Añadir al carrito</a>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- cierra la fila de productos -->
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== 5. CONTACTO ===== -->
+  <section id="contacto" class="bg-light py-5">
+    <div class="container">
+      <h2 class="mb-4">Contacto</h2>
+
+      <form>
+        <div class="row g-3">
+
+          <!-- Nombre -->
+          <div class="col-12 col-md-6">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+
+          <!-- Email -->
+          <div class="col-12 col-md-6">
+            <label for="email" class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="nombre@ejemplo.com" required>
+          </div>
+
+          <!-- Select -->
+          <div class="col-12 col-md-6">
+            <label for="asunto" class="form-label">Asunto</label>
+            <select class="form-select" id="asunto" name="asunto" required>
+              <option value="" selected disabled>Elige una opción</option>
+              <option value="info">Información sobre productos</option>
+              <option value="pedido">Estado de un pedido</option>
+              <option value="tecnico">Servicio técnico</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <!-- Grupo de radio -->
+          <div class="col-12 col-md-6">
+            <fieldset>
+              <legend class="form-label fs-6">¿Cómo prefieres que te contactemos?</legend>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="via" id="viaEmail" value="email" checked>
+                <label class="form-check-label" for="viaEmail">Email</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="via" id="viaTelefono" value="telefono">
+                <label class="form-check-label" for="viaTelefono">Teléfono</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="via" id="viaWhatsapp" value="whatsapp">
+                <label class="form-check-label" for="viaWhatsapp">WhatsApp</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Grupo de checkbox -->
+          <div class="col-12">
+            <fieldset>
+              <legend class="form-label fs-6">¿Qué te interesa?</legend>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="intereses" id="intPortatiles" value="portatiles">
+                <label class="form-check-label" for="intPortatiles">Portátiles</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="intereses" id="intSobremesa" value="sobremesa">
+                <label class="form-check-label" for="intSobremesa">Sobremesa</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="intereses" id="intComponentes" value="componentes">
+                <label class="form-check-label" for="intComponentes">Componentes</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="intereses" id="intPerifericos" value="perifericos">
+                <label class="form-check-label" for="intPerifericos">Periféricos</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Mensaje -->
+          <div class="col-12">
+            <label for="mensaje" class="form-label">Mensaje</label>
+            <textarea class="form-control" id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu consulta..." required></textarea>
+          </div>
+
+          <!-- Botón enviar -->
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-lg">Enviar</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 6. PIE DE PÁGINA ===== -->
+  <footer class="bg-dark text-white py-4">
+    <div class="container">
+      <div class="row g-3 text-center text-md-start">
+        <div class="col-12 col-md-6">
+          <p class="fw-bold mb-1">TecnoStudium</p>
+          <p class="mb-0 small">Calle Alcalá, 23 · info@tecnostudium.es · 945 608 401</p>
+        </div>
+        <div class="col-12 col-md-6 text-md-end">
+          <p class="mb-0 small">&copy; 2026 TecnoStudium. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript de Bootstrap por CDN  -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
